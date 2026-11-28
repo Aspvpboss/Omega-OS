@@ -116,6 +116,12 @@ SECTIONS
     ASSERT(__StackLimit >= __scratch_y_end__, "SCRATCH_Y overflowed into Core 0 kernel stack")
     ASSERT(__StackOneBottom >= __scratch_x_end__, "SCRATCH_X overflowed into Core 1 kernel stack")
 
+    .superblock 0x10020000 : ALIGN(4) {
+        __superblock_start = .;
+        KEEP(*(.superblock))
+        __superblock_end = .;
+    } > FLASH
+
     .flash_end : {
         PROVIDE(__flash_binary_end = .);
     } > FLASH
