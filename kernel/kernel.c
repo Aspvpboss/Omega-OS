@@ -1,7 +1,7 @@
-#include "kernel/block_allocator.h"
+#include "block_allocator.h"
 #include <stdio.h>
 #include <pico/stdio.h>
-#include "kernel/kernel_const.h"
+#include "shared/memmap_const.h"
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 

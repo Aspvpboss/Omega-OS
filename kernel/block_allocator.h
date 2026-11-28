@@ -1,7 +1,7 @@
 #ifndef KERNEL_BLOCK_ALLOCATOR_H
 #define KERNEL_BLOCK_ALLOCATOR_H
 
-#include "kernel/stdtypes.h"
+#include "shared/stdtypes.h"
 
 typedef struct block_header_t {
     usize size;

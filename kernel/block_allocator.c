@@ -1,6 +1,6 @@
 
 #include "kernel/block_allocator.h"
-#include "kernel/kernel_const.h"
+#include "shared/memmap_const.h"
 
 static block_header_t *free_list = NULL;
 static usize MAX_HEAP_AMOUNT = 0; 
