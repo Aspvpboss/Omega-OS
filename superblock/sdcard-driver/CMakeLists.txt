@@ -1,13 +1,21 @@
-project(omega-sdcard-driver C CXX ASM)
+project(omega_sdcard_driver C CXX ASM)
+
+set(USER_SOURCES
+    main.c
+)
 
 add_executable(${PROJECT_NAME}
-    main.c
+    ${USER_SOURCES}
+)
+
+# Apply -fPIC ONLY to your user code, leaving pico_stdlib's internal files untouched
+set_source_files_properties(${USER_SOURCES} PROPERTIES
+    COMPILE_OPTIONS "-fPIC;-msingle-pic-base;-mpic-register=r9"
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})
 pico_set_program_version(${PROJECT_NAME} "0.1")
 
-# Disable USB/UART stdio on user processes so it doesn't bloat the binary or fight the kernel for USB
 pico_enable_stdio_uart(${PROJECT_NAME} 0)
 pico_enable_stdio_usb(${PROJECT_NAME} 0)
 
@@ -20,14 +28,12 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_SOURCE_DIR}
 )
 
-# Enable PIC, optimize for size, and disable debug symbols (-g0)
+# Size optimization and zero debug symbols can safely apply to the whole target
 target_compile_options(${PROJECT_NAME} PRIVATE
-    -fPIC
     -Os
     -g0
 )
 
-# Strip symbol table & debug sections (-s) and discard unused functions
 target_link_options(${PROJECT_NAME} PRIVATE
     -Wl,-s
     -Wl,--gc-sections
