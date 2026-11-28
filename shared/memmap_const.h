@@ -9,6 +9,8 @@ extern u8 __boot2_start__[];
 extern u8 __boot2_end__[];
 extern u8 __logical_binary_start[];
 extern u8 __flash_binary_end[];
+extern u8 __superblock_start[];
+extern u8 __superblock_end[];
 
 /* Kernel RAM (.data & .bss) */
 extern u8 __data_start__[];
