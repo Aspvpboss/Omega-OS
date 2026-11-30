@@ -18,6 +18,7 @@ SECTIONS
         *(.reset*)
         *(.binary_info*)
         *(.ram_vector_table*)
+        *(.preinit_array*)
         *(.stack*)
         *(.heap*)
         *(.scratch_x*)
@@ -36,8 +37,9 @@ SECTIONS
 
     .text : ALIGN(4) {
         __text_start__ = .;
-        *(.text.main)
+        KEEP(*(.text.startup.main .text.main))
         *(.text*)
+        *(.time_critical*)
         . = ALIGN(4);
         __text_end__ = .;
     } :load
@@ -67,8 +69,17 @@ SECTIONS
     .data : ALIGN(4) {
         __data_start__ = .;
         *(.data*)
-        *(.time_critical*)
         *(.after_data*)
+        . = ALIGN(4);
+        PROVIDE_HIDDEN(__mutex_array_start = .);
+        KEEP(*(SORT(.mutex_array.*)))
+        KEEP(*(.mutex_array))
+        PROVIDE_HIDDEN(__mutex_array_end = .);
+        . = ALIGN(4);
+        PROVIDE_HIDDEN(__init_array_start = .);
+        KEEP(*(SORT(.init_array.*)))
+        KEEP(*(.init_array))
+        PROVIDE_HIDDEN(__init_array_end = .);
         . = ALIGN(4);
         __data_end__ = .;
     } :load

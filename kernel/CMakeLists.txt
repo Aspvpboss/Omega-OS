@@ -19,6 +19,13 @@ target_link_libraries(${PROJECT_NAME}
     hardware_irq
     hardware_timer
     hardware_clocks
+    hardware_spi
+    hardware_i2c
+    hardware_dma
+    hardware_pio
+    hardware_pwm
+    hardware_adc
+    hardware_flash
     pico_sync
     pico_multicore
     hardware_sync
@@ -39,6 +46,34 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 # Generates standalone omega-kernel.elf, omega-kernel.bin, omega-kernel.uf2
 pico_add_extra_outputs(${PROJECT_NAME})
 
+set(KERNEL_API_ELF "${CMAKE_CURRENT_BINARY_DIR}/omega-kernel-api.elf")
+
+add_custom_command(
+    OUTPUT "${KERNEL_API_ELF}"
+    COMMAND "${CMAKE_OBJCOPY}"
+            -L main
+            -L end
+            -L __end__
+            -L __bss_start__
+            -L __bss_end__
+            -L __data_start__
+            -L __data_end__
+            -L __etext
+            -L __HeapLimit
+            -L __StackTop
+            -L __StackLimit
+            -L __StackBottom
+            -L __StackOneTop
+            -L __StackOneBottom
+            $<TARGET_FILE:${PROJECT_NAME}>
+            "${KERNEL_API_ELF}"
+    DEPENDS ${PROJECT_NAME}
+    COMMENT "Creating omega-kernel-api.elf for user process symbol linking"
+    VERBATIM
+)
+
+add_custom_target(kernel_api DEPENDS "${KERNEL_API_ELF}")
+
 set(SUPERBLOCK_BIN "${CMAKE_BINARY_DIR}/superblock/superblock.bin")
 set(SUPERBLOCK_UF2 "${CMAKE_CURRENT_BINARY_DIR}/superblock.uf2")
 set(COMBINED_UF2   "${CMAKE_CURRENT_BINARY_DIR}/omega-os.uf2")
@@ -50,7 +85,7 @@ add_custom_command(
             "${CMAKE_CURRENT_BINARY_DIR}/omega-kernel.uf2"
             "${SUPERBLOCK_UF2}"
             > "${COMBINED_UF2}"
-    DEPENDS ${PROJECT_NAME} "${SUPERBLOCK_BIN}"
+    DEPENDS ${PROJECT_NAME} superblock_bin "${SUPERBLOCK_BIN}"
     COMMENT "Combining omega-kernel.uf2 and superblock.bin into omega-os.uf2"
     VERBATIM
 )
