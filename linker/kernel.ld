@@ -69,8 +69,9 @@ SECTIONS
     .binary_info : { KEEP(*(.binary_info*)) } > FLASH
     __binary_info_end = .;
 
-    .ram_vector_table (NOLOAD): {
-        *(.ram_vector_table)
+    .ram_vector_table (NOLOAD): ALIGN(256) {
+        __vector_table_start__ = .;
+        KEEP(*(.ram_vector_table))
     } > RAM
 
     .data : {
@@ -132,7 +133,7 @@ SECTIONS
 
     /* Core 1 Kernel Stack (MSP): top 2 KB of SCRATCH_X */
     __StackOneTop    = ORIGIN(SCRATCH_X) + LENGTH(SCRATCH_X);
-    __StackOneBottom = __StackOneTop - SIZEOF(.stack1_dummy);
+    __StackOneBottom = __StackOneTop - 0x800;
 
     PROVIDE(__stack = __StackTop);
     PROVIDE(__arm32_tls_tcb_offset = 0);

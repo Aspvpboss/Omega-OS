@@ -4,12 +4,14 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 
+#include "systick.h"
 #include "superblock.h"
 #include "block_allocator.h"
 #include "shared/memmap_const.h"
 
 int kernel() {
     
+    _init_systick();
     block_init_malloc();
     stdio_init_all();
 
@@ -26,16 +28,8 @@ int kernel() {
 
     while(1){
 
-        void *mem = block_malloc(25000);
-        printf("free memory: %d - allocated memory: %d\n", block_available_memory(), block_allocated_memory());
-        sleep_ms(250);
-        gpio_put(PICO_DEFAULT_LED_PIN, 0);
-        
-        block_free(mem);
-        printf("free memory: %d - allocated memory: %d\n", block_available_memory(), block_allocated_memory());
-        sleep_ms(250);
-        gpio_put(PICO_DEFAULT_LED_PIN, 1);
-        
+        printf("%d\n", get_timer());
+        sleep_ms(200); 
     }
 
     return 0;

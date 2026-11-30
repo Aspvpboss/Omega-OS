@@ -5,6 +5,8 @@ add_executable(${PROJECT_NAME}
     main.c
     kernel.c
     block_allocator.c
+    systick.S
+    systick.c
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})
