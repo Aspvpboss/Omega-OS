@@ -28,6 +28,8 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_SOURCE_DIR}
 )
 
+pico_set_linker_script(${PROJECT_NAME} ${CMAKE_SOURCE_DIR}/linker/user.ld)
+
 # Size optimization and zero debug symbols can safely apply to the whole target
 target_compile_options(${PROJECT_NAME} PRIVATE
     -Os
@@ -35,6 +37,8 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 )
 
 target_link_options(${PROJECT_NAME} PRIVATE
+    -pie
+    -Wl,--no-dynamic-linker
     -Wl,-s
     -Wl,--gc-sections
 )

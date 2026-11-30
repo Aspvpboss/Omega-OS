@@ -39,7 +39,7 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 # Generates standalone omega-kernel.elf, omega-kernel.bin, omega-kernel.uf2
 pico_add_extra_outputs(${PROJECT_NAME})
 
-set(SUPERBLOCK_BIN "${CMAKE_CURRENT_BINARY_DIR}/superblock.bin")
+set(SUPERBLOCK_BIN "${CMAKE_BINARY_DIR}/superblock/superblock.bin")
 set(SUPERBLOCK_UF2 "${CMAKE_CURRENT_BINARY_DIR}/superblock.uf2")
 set(COMBINED_UF2   "${CMAKE_CURRENT_BINARY_DIR}/omega-os.uf2")
 
