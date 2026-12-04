@@ -8,6 +8,7 @@
 #include "superblock.h"
 #include "block_allocator.h"
 #include "shared/memmap_const.h"
+#include "shared/omega_stdlib/include/sys.h"
 
 int kernel() {
     
@@ -27,8 +28,9 @@ int kernel() {
     printf("magic: %x - # entries: %d\n", sb->magic, sb->count);
 
     while(1){
-
-        printf("%d\n", get_timer());
+        
+        u32 result = syscall(1, 67, 12);
+        printf("%d: result %d\n", get_timer(), result);
         sleep_ms(200); 
     }
 
