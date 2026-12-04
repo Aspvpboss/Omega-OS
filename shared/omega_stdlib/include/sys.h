@@ -3,6 +3,6 @@
 
 #include "stdtypes.h"
 
-u32 syscall(u32 arg0, u32 arg1, u32 arg2);
+u32 syscall(u32 kernel_routine, u32 arg0, u32 arg1);
 
 #endif
