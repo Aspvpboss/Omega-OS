@@ -19,6 +19,7 @@ set(picotoolVersion 2.3.1)
 
 # ====================================================================================
 set(PICO_BOARD pico CACHE STRING "Board type")
+set(TARGET_ARCH "rp2040" CACHE STRING "Target architecture")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
@@ -28,5 +29,6 @@ project(sigma-os C CXX ASM)
 # Initialise the Raspberry Pi Pico SDK
 pico_sdk_init()
 
+add_subdirectory(shared)
 add_subdirectory(kernel)
 add_subdirectory(superblock)
