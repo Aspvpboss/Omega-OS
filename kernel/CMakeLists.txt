@@ -6,7 +6,7 @@ add_executable(${PROJECT_NAME}
     kernel.c
     block_allocator.c
     systick.c
-    arch/rp2040/systick.S
+    arch/${TARGET_ARCH}/systick.S
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})
