@@ -15,22 +15,27 @@ pico_set_program_version(${PROJECT_NAME} "0.1")
 pico_enable_stdio_uart(${PROJECT_NAME} 1)
 pico_enable_stdio_usb(${PROJECT_NAME} 1)
 
+
+
 target_link_libraries(${PROJECT_NAME}
-    pico_stdlib
-    hardware_exception
-    hardware_irq
-    hardware_timer
-    hardware_clocks
-    hardware_spi
-    hardware_i2c
-    hardware_dma
-    hardware_pio
-    hardware_pwm
-    hardware_adc
-    hardware_flash
-    pico_sync
-    pico_multicore
-    hardware_sync
+    PUBLIC
+        pico_stdlib
+        hardware_exception
+        hardware_irq
+        hardware_timer
+        hardware_clocks
+        hardware_spi
+        hardware_i2c
+        hardware_dma
+        hardware_pio
+        hardware_pwm
+        hardware_adc
+        hardware_flash
+        pico_sync
+        pico_multicore
+        hardware_sync
+    PRIVATE
+        
 )
 
 target_include_directories(${PROJECT_NAME} 
@@ -76,6 +81,8 @@ add_custom_command(
 
 add_custom_target(kernel_api DEPENDS "${KERNEL_API_ELF}")
 
+
+# this combines kernel & superblock into one uf2 file, it is black magic
 set(SUPERBLOCK_BIN "${CMAKE_BINARY_DIR}/superblock/superblock.bin")
 set(SUPERBLOCK_UF2 "${CMAKE_CURRENT_BINARY_DIR}/superblock.uf2")
 set(COMBINED_UF2   "${CMAKE_CURRENT_BINARY_DIR}/omega-os.uf2")
