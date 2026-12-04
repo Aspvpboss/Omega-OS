@@ -44,7 +44,7 @@ target_include_directories(${PROJECT_NAME}
         ${CMAKE_SOURCE_DIR}
 )
 
-pico_set_linker_script(${PROJECT_NAME} ${CMAKE_SOURCE_DIR}/linker/kernel.ld)
+pico_set_linker_script(${PROJECT_NAME} ${CMAKE_SOURCE_DIR}/linker/arch/${TARGET_ARCH}/kernel.ld)
 
 target_compile_options(${PROJECT_NAME} PRIVATE
     -O2
