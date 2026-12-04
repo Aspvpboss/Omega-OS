@@ -40,4 +40,4 @@ isr_systick:
 .equ SYST_CSR_OFFSET, 0xe010
 .equ SYST_RVR_OFFSET, 0xe014
 .equ SYST_CVR_OFFSET, 0xe018
-.equ SYSTICK_RESET_VALUE, 1 // 0x3E8 is once per millisecond roughly, 1 is once a micro second
+.equ SYSTICK_RESET_VALUE, 0x3E8 // 0x3E8 is once per millisecond roughly, 1 is once a micro second
