@@ -4,25 +4,26 @@
 .thumb_func
 isr_svcall:
     // copies EXC_RETURN to a reg
-    mov r3, lr          
+    mov r4, lr          
     movs r1, #4         // bit 2 bitmask for (SPSEL)
-    tst r3, r1          // checks if bit 2 is set 
+    tst r4, r1          // checks if bit 2 is set 
     beq use_msp         // if 0, use msp
-    mrs r3, psp         
+    mrs r4, psp         
     b load_args
 
 use_msp:
-    mrs r3, msp         @ Grab MSP
+    mrs r4, msp         @ Grab MSP
 
 load_args:
-    ldr r0, [r3, #0] 
-    ldr r1, [r3, #4] 
-    ldr r2, [r3, #8] 
+    ldr r1, [r4, #0] 
+    ldr r2, [r4, #4] 
+    ldr r3, [r4, #8] 
 
-    push {r3, lr}
+
+    push {r4, lr}
     bl _syscall_handler 
-    pop {r3}
-    str r0, [r3, #0]
+    pop {r4}
+    str r0, [r4, #0]
     pop {pc}
 
 

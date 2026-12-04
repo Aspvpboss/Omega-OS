@@ -1,1 +1,1 @@
-add_subdirectory(stdlib)
+add_subdirectory(omega_stdlib)

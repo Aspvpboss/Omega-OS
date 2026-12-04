@@ -6,7 +6,9 @@ add_executable(${PROJECT_NAME}
     kernel.c
     block_allocator.c
     systick.c
+    syscall.c
     arch/${TARGET_ARCH}/systick.S
+    arch/${TARGET_ARCH}/syscall.S
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})
@@ -34,8 +36,7 @@ target_link_libraries(${PROJECT_NAME}
         pico_sync
         pico_multicore
         hardware_sync
-    PRIVATE
-        
+        omega_stdlib        
 )
 
 target_include_directories(${PROJECT_NAME} 

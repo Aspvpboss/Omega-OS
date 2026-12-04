@@ -3,7 +3,7 @@
 
 u32 _syscall_handler(u32 arg0, u32 arg1, u32 arg2) {
     
-    printf("arg0: %x arg1: %x arg2: %x\n");
+    printf("arg0: %d arg1: %d arg2: %d\n");
 
     return 0;
 }
