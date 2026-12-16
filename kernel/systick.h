@@ -1,5 +1,5 @@
-#ifndef PICO_SYSTICK_H
-#define PICO_SYSTICK_H
+#ifndef OMEGA_SYSTICK_H
+#define OMEGA_SYSTICK_H
 
 #include "shared/stdtypes.h"
 void _init_systick();

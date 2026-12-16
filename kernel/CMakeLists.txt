@@ -9,15 +9,17 @@ add_executable(${PROJECT_NAME}
     syscall.c
     arch/${TARGET_ARCH}/systick.S
     arch/${TARGET_ARCH}/syscall.S
+    arch/${TARGET_ARCH}/putchar.S
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})
 pico_set_program_version(${PROJECT_NAME} "0.1")
 
+if(${TARGET_ARCH} STREQUAL "rp2040")
+
+# Enable usb output, disable uart output
+pico_enable_stdio_usb(${PROJECT_NAME} 0)
 pico_enable_stdio_uart(${PROJECT_NAME} 1)
-pico_enable_stdio_usb(${PROJECT_NAME} 1)
-
-
 
 target_link_libraries(${PROJECT_NAME}
     PUBLIC
@@ -38,6 +40,8 @@ target_link_libraries(${PROJECT_NAME}
         hardware_sync
         omega_stdlib        
 )
+endif()
+
 
 target_include_directories(${PROJECT_NAME} 
     PRIVATE
