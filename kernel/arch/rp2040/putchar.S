@@ -1,5 +1,5 @@
 
-.global _init_putchar
+.global _init_stdio
 .global omega_putchar
 
 
