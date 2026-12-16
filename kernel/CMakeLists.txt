@@ -7,6 +7,7 @@ add_executable(${PROJECT_NAME}
     block_allocator.c
     systick.c
     syscall.c
+    kernel_stdio.c
     arch/${TARGET_ARCH}/systick.S
     arch/${TARGET_ARCH}/syscall.S
     arch/${TARGET_ARCH}/putchar.S

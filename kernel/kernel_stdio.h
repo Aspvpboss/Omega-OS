@@ -3,8 +3,8 @@
 
 #include "shared/stdtypes.h"
 
-u32 omega_putchar(u32 ch);
+u32 omega_putchar(u8 ch);
 void omega_printf(const char *fmt, ...);
-u8 _init_stdio(void);
+u32 _init_stdio(void);
 
 #endif

@@ -10,7 +10,7 @@
 
 int kernel() {
 
-    _init_putchar();
+    _init_stdio();
     _init_systick();
     block_init_malloc();
 
@@ -23,8 +23,8 @@ int kernel() {
     // printf("magic: %x - # entries: %d\n", sb->magic, sb->count);
     while(1){
         u32 result = syscall(1, 67, 12);
-        omega_putchar('a');
-        omega_putchar('\n');
+        // omega_printf("%d\n", result);
+        omega_printf("Yo Gurt %d\n", result);
         sleep_ms(200); 
     }
 

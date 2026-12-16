@@ -22,6 +22,10 @@ static void print_uint(u32 val, u32 base, i32 uppercase) {
 
 void omega_printf(const char *fmt, ...) {
     va_list args;
+
+    // print_uint((u32)fmt, 16, 1);
+    // omega_putchar('\n');
+    // return;
     va_start(args, fmt);
 
     for (const char *p = fmt; *p; p++) {
@@ -41,7 +45,7 @@ void omega_printf(const char *fmt, ...) {
             }
             case 'd':
             case 'i': {
-                int32_t v = va_arg(args, i32);
+                i32 v = va_arg(args, i32);
                 if (v < 0) {
                     omega_putchar('-');
                     print_uint((i32)(-(i64)v), 10, 0);
