@@ -1,5 +1,5 @@
-#ifndef PICO_KERNEL_H
-#define PICO_KERNEL_H
+#ifndef OMEGA_KERNEL_H
+#define OMEGA_KERNEL_H
 
 int kernel();
 

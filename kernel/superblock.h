@@ -1,5 +1,5 @@
-#ifndef PICO_SUPERBLOCK_H
-#define PICO_SUPERBLOCK_H
+#ifndef SUPERBLOCK_H
+#define SUPERBLOCK_H
 
 #include "shared/stdtypes.h"
 

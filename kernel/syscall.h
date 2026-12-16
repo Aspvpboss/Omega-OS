@@ -1,5 +1,5 @@
-#ifndef PICO_SYSCALL_H
-#define PICO_SYSCALL_H
+#ifndef OMEGA_SYSCALL_H
+#define OMEGA_SYSCALL_H
 
 #include "shared/stdtypes.h"
 
