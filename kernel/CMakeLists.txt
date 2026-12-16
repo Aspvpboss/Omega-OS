@@ -18,7 +18,7 @@ pico_set_program_version(${PROJECT_NAME} "0.1")
 if(${TARGET_ARCH} STREQUAL "rp2040")
 
 # Enable usb output, disable uart output
-pico_enable_stdio_usb(${PROJECT_NAME} 0)
+pico_enable_stdio_usb(${PROJECT_NAME} 1)
 pico_enable_stdio_uart(${PROJECT_NAME} 1)
 
 target_link_libraries(${PROJECT_NAME}
