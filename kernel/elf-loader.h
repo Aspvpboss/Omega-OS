@@ -10,5 +10,6 @@ typedef struct {
     u32 entry_offset;
 } elf_executable_t;
 
+u32 parse_elf_into_exe(const u8 *elf_file, u32 file_size, elf_executable_t *elf_exe);
 
 #endif

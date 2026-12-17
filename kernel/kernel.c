@@ -6,6 +6,8 @@
 #include "superblock.h"
 #include "block_allocator.h"
 #include "kernel_stdio.h"
+#include "elf-loader.h"
+
 #include "shared/memmap_const.h"
 #include "shared/omega_stdlib/include/sys.h"
 #include <pico/platform/common.h>
@@ -35,8 +37,10 @@ int kernel() {
         char name_buf[BOOT_NAME_LEN + 1];
         memcpy(name_buf, entry.name, BOOT_NAME_LEN);
         name_buf[BOOT_NAME_LEN] = '\0';
-
-        omega_printf("%s\n", name_buf);
+        
+        elf_executable_t elf_exe = {0};
+        u32 result = parse_elf_into_exe((u8*)entry.flash_addr, entry.size, &elf_exe);
+        omega_printf("name: %s - size: %u - %d\n", name_buf, entry.size, result);
     }
 
     // printf("magic: %x - # entries: %d\n", sb->magic, sb->count);

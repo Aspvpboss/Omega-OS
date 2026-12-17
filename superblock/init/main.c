@@ -1,6 +1,7 @@
 #include "hardware/gpio.h"
 #include "pico/multicore.h"
 
+// this is 4kb not 1kb silly
 int buf[1024] = {0};
 
 int main(){
