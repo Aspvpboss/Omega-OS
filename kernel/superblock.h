@@ -5,8 +5,10 @@
 
 const u32 MAGIC_NUMBER = 0x47454d4F;
 
+#define BOOT_NAME_LEN 16
+
 typedef struct __attribute__((packed)) {
-    u8     name[16];
+    u8  name[BOOT_NAME_LEN];
     u32 flash_addr;
     u32 size;
 } boot_entry_t;

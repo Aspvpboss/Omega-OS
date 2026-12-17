@@ -1,4 +1,4 @@
-project(omega_init C CXX ASM)
+project(init C CXX ASM)
 
 set(USER_SOURCES
     main.c

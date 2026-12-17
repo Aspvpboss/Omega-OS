@@ -1,3 +1,4 @@
+#include <string.h>
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 
@@ -24,11 +25,18 @@ int kernel() {
     }
 
     boot_superblock_t *sb = (boot_superblock_t*)__superblock_start;
-    if(sb->magic != 0x47454D4F) return 1;
+    if(sb->magic != MAGIC_NUMBER) return 1;
 
-    for(u32 i = 0; i < sb->count; i + sizeof(boot_entry_t)){
-        boot_entry_t *entry = sb->entries + i;
-        omega_printf("%s\n", entry->name);
+    for (u32 i = 0; i < sb->count; i++) {
+        boot_entry_t entry;
+
+        memcpy(&entry, &sb->entries[i], sizeof(entry));
+
+        char name_buf[BOOT_NAME_LEN + 1];
+        memcpy(name_buf, entry.name, BOOT_NAME_LEN);
+        name_buf[BOOT_NAME_LEN] = '\0';
+
+        omega_printf("%s\n", name_buf);
     }
 
     // printf("magic: %x - # entries: %d\n", sb->magic, sb->count);
