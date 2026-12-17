@@ -7,6 +7,8 @@
 #include "kernel_stdio.h"
 #include "shared/memmap_const.h"
 #include "shared/omega_stdlib/include/sys.h"
+#include <pico/platform/common.h>
+#include <pico/stdio_usb.h>
 
 int kernel() {
 
@@ -16,9 +18,18 @@ int kernel() {
 
     gpio_init(PICO_DEFAULT_LED_PIN);
     gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
-    
-    boot_superblock_t *sb = (boot_superblock_t*)__superblock_start;
+   
+    while(!stdio_usb_connected()){
+        tight_loop_contents();
+    }
 
+    boot_superblock_t *sb = (boot_superblock_t*)__superblock_start;
+    if(sb->magic != 0x47454D4F) return 1;
+
+    for(u32 i = 0; i < sb->count; i + sizeof(boot_entry_t)){
+        boot_entry_t *entry = sb->entries + i;
+        omega_printf("%s\n", entry->name);
+    }
 
     // printf("magic: %x - # entries: %d\n", sb->magic, sb->count);
     while(1){
