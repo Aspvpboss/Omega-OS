@@ -1,4 +1,6 @@
 #include "elf-loader.h"
+#include "kernel_stdio.h"
+
 #define EI_NIDENT (16)
 
 typedef u16 Elf32_Half;
@@ -40,5 +42,22 @@ typedef struct {
 } Elf32_Phdr;
 
 
+
+u32 parse_elf_into_exe(const u8 *elf_file, u32 file_size, elf_executable_t *elf_exe) {
+    
+    if(file_size < sizeof(Elf32_Ehdr)) return 1;
+    Elf32_Ehdr *executable_header = (Elf32_Ehdr*)elf_file;
+    
+    if(executable_header->e_ident[0] != 0x7F) return 1;
+    if(executable_header->e_ident[1] != 'E') return 1;
+    if(executable_header->e_ident[2] != 'L') return 1;
+    if(executable_header->e_ident[3] != 'F') return 1;
+
+    if(executable_header->e_phnum == 0) return 1;
+    
+    omega_printf("%d\n", executable_header->e_phnum); 
+
+    return 0;
+}
 
 
