@@ -21,7 +21,11 @@ int kernel() {
 
     gpio_init(PICO_DEFAULT_LED_PIN);
     gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
-   
+
+
+    u32 var = omega_getchar();
+    omega_putchar(var);
+
     while(!stdio_usb_connected()){
         tight_loop_contents();
     }
@@ -45,9 +49,9 @@ int kernel() {
 
     // printf("magic: %x - # entries: %d\n", sb->magic, sb->count);
     while(1){
-        u32 result = syscall(1, 67, 12);
+        u32 result = syscall(1, 2, 3);
         // omega_printf("%d\n", result);
-        omega_printf("Yo Gurt %d\n", result);
+        omega_printf("Yo Gurt %d: %d\n", result, get_timer());
         sleep_ms(200); 
     }
 

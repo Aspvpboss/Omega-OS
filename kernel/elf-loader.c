@@ -53,14 +53,12 @@ u32 parse_elf_into_exe(const u8 *elf_file, u32 file_size, elf_executable_t *elf_
     if(executable_header->e_ident[2] != 'L') return 1;
     if(executable_header->e_ident[3] != 'F') return 1;
 
-    if(executable_header->e_phnum == 0) return 1;
+    if(executable_header->e_phnum != 1) return 1;
 
     Elf32_Phdr *program_header_table = (Elf32_Phdr*)(elf_file + executable_header->e_phoff);
-    omega_printf("%d ", executable_header->e_phnum); 
-    for(u32 i = 0; i < executable_header->e_phnum; i += executable_header->e_phentsize){
-        Elf32_Phdr *header = &program_header_table[i];
-        omega_printf("- binary size: %u\n", header->p_memsz);
-    }
+    
+    Elf32_Phdr *header = &program_header_table[0];
+    omega_printf("binary size: %u\n", header->p_memsz);
 
 
     return 0;
