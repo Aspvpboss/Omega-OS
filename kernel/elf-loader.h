@@ -5,7 +5,7 @@
 
 
 typedef struct {
-    u8 *src;
+    const u8 *src;
     u32 size;
     u32 entry_offset;
 } elf_executable_t;

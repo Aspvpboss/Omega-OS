@@ -58,10 +58,9 @@ u32 parse_elf_into_exe(const u8 *elf_file, u32 file_size, elf_executable_t *elf_
     Elf32_Phdr *program_header_table = (Elf32_Phdr*)(elf_file + executable_header->e_phoff);
     
     Elf32_Phdr *header = &program_header_table[0];
-    omega_printf("binary size: %u\n", header->p_memsz);
 
     elf_exe->size = header->p_memsz;
-    elf_exe->entry_offset = 0;
+    elf_exe->entry_offset = executable_header->e_entry - header->p_vaddr;
     elf_exe->src = elf_file + header->p_offset;
 
     return 0;

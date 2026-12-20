@@ -35,6 +35,22 @@ SECTIONS
         *(.gnu.hash*)
     }
 
+    .got : ALIGN(4) {
+        __got_start__ = .;
+        PROVIDE_HIDDEN(_GLOBAL_OFFSET_TABLE_ = .);
+        *(.got.plt*)
+        *(.got*)
+        . = ALIGN(4);
+        __got_end__ = .;
+    } :load
+
+    .rel.dyn : ALIGN(4) {
+        __rel_dyn_start__ = .;
+        *(.rel.*)
+        . = ALIGN(4);
+        __rel_dyn_end__ = .;
+    } :load
+
     .text : ALIGN(4) {
         __text_start__ = .;
         KEEP(*(.text.startup.main .text.main))
@@ -49,21 +65,6 @@ SECTIONS
         *(.rodata*)
         . = ALIGN(4);
         __rodata_end__ = .;
-    } :load
-
-    .rel.dyn : ALIGN(4) {
-        __rel_dyn_start__ = .;
-        *(.rel.*)
-        . = ALIGN(4);
-        __rel_dyn_end__ = .;
-    } :load
-
-    .got : ALIGN(4) {
-        __got_start__ = .;
-        *(.got.plt*)
-        *(.got*)
-        . = ALIGN(4);
-        __got_end__ = .;
     } :load
 
     .data : ALIGN(4) {
