@@ -8,9 +8,10 @@ add_executable(${PROJECT_NAME}
     systick.c
     syscall.c
     kernel_stdio.c
+    elf-loader.c
     arch/${TARGET_ARCH}/systick.S
     arch/${TARGET_ARCH}/syscall.S
-    arch/${TARGET_ARCH}/putchar.S
+    arch/${TARGET_ARCH}/stdio.S
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})

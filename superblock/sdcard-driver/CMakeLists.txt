@@ -1,4 +1,4 @@
-project(omega_sdcard_driver C CXX ASM)
+project(sdcard_driver C CXX ASM)
 
 set(USER_SOURCES
     main.c

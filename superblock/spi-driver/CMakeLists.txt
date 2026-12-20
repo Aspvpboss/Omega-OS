@@ -1,4 +1,4 @@
-project(omega_spi_driver C CXX ASM)
+project(spi_driver C CXX ASM)
 
 set(USER_SOURCES
     main.c

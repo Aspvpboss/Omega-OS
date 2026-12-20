@@ -17,9 +17,9 @@ use_msp:
 
 load_args:
     ldr r0, [r4, #0] 
-    ldr r1, [r4, #0] 
-    ldr r2, [r4, #4] 
-    ldr r3, [r4, #8]
+    ldr r1, [r4, #4] 
+    ldr r2, [r4, #8] 
+//    ldr r3, [r4, #8]
 
     bl _syscall_handler 
     str r0, [r4, #0]
