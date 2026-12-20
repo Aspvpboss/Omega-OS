@@ -10,8 +10,6 @@
 
 #include "shared/memmap_const.h"
 #include "shared/omega_stdlib/include/sys.h"
-#include <pico/platform/common.h>
-#include <pico/stdio_usb.h>
 
 int kernel() {
 
@@ -21,31 +19,31 @@ int kernel() {
 
     gpio_init(PICO_DEFAULT_LED_PIN);
     gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
-
-
-    u32 var = omega_getchar();
-    omega_putchar(var);
-
-    while(!stdio_usb_connected()){
-        tight_loop_contents();
-    }
+    // waits for me to enable
+    omega_getchar();
 
     boot_superblock_t *sb = (boot_superblock_t*)__superblock_start;
     if(sb->magic != MAGIC_NUMBER) return 1;
 
-    for (u32 i = 0; i < sb->count; i++) {
-        boot_entry_t entry;
+    // for (u32 i = 0; i < sb->count; i++) {
+    boot_entry_t entry;
 
-        memcpy(&entry, &sb->entries[i], sizeof(entry));
+    memcpy(&entry, &sb->entries[0], sizeof(entry));
 
-        char name_buf[BOOT_NAME_LEN + 1];
-        memcpy(name_buf, entry.name, BOOT_NAME_LEN);
-        name_buf[BOOT_NAME_LEN] = '\0';
-        
-        elf_executable_t elf_exe = {0};
-        u32 result = parse_elf_into_exe((u8*)entry.flash_addr, entry.size, &elf_exe);
-        omega_printf("name: %s - size: %u - %d\n", name_buf, entry.size, result);
-    }
+    char name_buf[BOOT_NAME_LEN + 1];
+    memcpy(name_buf, entry.name, BOOT_NAME_LEN);
+    name_buf[BOOT_NAME_LEN] = '\0';
+    
+    elf_executable_t elf_exe = {0};
+    u32 result = parse_elf_into_exe((const u8*)entry.flash_addr, entry.size, &elf_exe);
+    omega_printf("name: %s - size: %u - %d\n", name_buf, entry.size, result);
+    // }
+
+    u8 *init_memory = block_malloc(elf_exe.size);
+    memcpy(init_memory, elf_exe.src, elf_exe.size);
+    u32 (*init_func)(void) = (void*)init_memory + elf_exe.entry_offset;
+
+    block_free(init_memory);
 
     // printf("magic: %x - # entries: %d\n", sb->magic, sb->count);
     while(1){
