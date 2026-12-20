@@ -1,9 +1,11 @@
-#include "hardware/gpio.h"
-#include "pico/multicore.h"
 #include "shared/omega_stdlib/include/sys.h"
 
 int main(){
-    syscall(1, 12345678, 1);
+    while(1){
+        __asm__ volatile (
+            "svc #0"
+        );
+    }
 
     return 0;
 }

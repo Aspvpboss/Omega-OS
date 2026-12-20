@@ -27,33 +27,25 @@ int kernel() {
 
     for (u32 i = 0; i < sb->count; i++) {
         boot_entry_t entry;
-
         memcpy(&entry, &sb->entries[i], sizeof(entry));
 
         char name_buf[BOOT_NAME_LEN + 1];
         memcpy(name_buf, entry.name, BOOT_NAME_LEN);
         name_buf[BOOT_NAME_LEN] = '\0';
-        
+
         elf_executable_t elf_exe = {0};
-        u32 result = parse_elf_into_exe((const u8*)entry.flash_addr, entry.size, &elf_exe);
+        u32 result = parse_elf_into_exe((const u8 *)entry.flash_addr, entry.size, &elf_exe);
+
         omega_printf("name: %s - binary size: %u - offset: %u\n", name_buf, elf_exe.size, elf_exe.entry_offset);
+
         u8 *init_memory = block_malloc(elf_exe.size);
         memcpy(init_memory, elf_exe.src, elf_exe.size);
-        uintptr_t init_func = ((uintptr_t)init_memory + elf_exe.entry_offset) | 1;
-        __asm__ volatile (
-            "mov r4, r9\n\t"
-            "mov r9, %[base]\n\t"
-            "dsb\n\t"
-            "isb\n\t"
-            "blx %[init_func]\n\t"
-            "mov r9, r4\n\t"
-            :
-            : [base] "r" ((u32)init_memory), [init_func] "r" (init_func)
-            : "r0", "r1", "r2", "r3", "r4", "r12", "lr", "memory"
-        );
+
+        u32 (*init_func)(void) = (u32 (*)(void))(((uintptr_t)init_memory + elf_exe.entry_offset) | 1);
+        __asm__ volatile ("dsb\n\t isb" ::: "memory");
+        init_func();
 
         block_free(init_memory);
-    
     }
 
 
