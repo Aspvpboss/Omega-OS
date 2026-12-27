@@ -12,6 +12,7 @@ add_executable(${PROJECT_NAME}
     arch/${TARGET_ARCH}/systick.S
     arch/${TARGET_ARCH}/syscall.S
     arch/${TARGET_ARCH}/stdio.S
+    arch/${TARGET_ARCH}/context_switch.S
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})

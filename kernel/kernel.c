@@ -1,3 +1,4 @@
+#include <pico/platform/common.h>
 #include <string.h>
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -7,9 +8,12 @@
 #include "block_allocator.h"
 #include "kernel_stdio.h"
 #include "elf-loader.h"
+#include "context_switch.h"
 
 #include "shared/memmap_const.h"
 #include "shared/omega_stdlib/include/sys.h"
+
+volatile u32 *stack_pointer = 0;
 
 int kernel() {
 
@@ -39,11 +43,17 @@ int kernel() {
         omega_printf("name: %s - binary size: %u - offset: %u\n", name_buf, elf_exe.size, elf_exe.entry_offset);
     
         u32 total_size = elf_exe.size + 1024;
-        u8 *init_memory = block_malloc(total_size);
+        u32 *init_memory = block_malloc(total_size);
+        stack_pointer = init_memory + total_size;
         memcpy(init_memory, elf_exe.src, elf_exe.size);
 
-        u32 (*init_func)(void) = (u32 (*)(void))(((uintptr_t)init_memory + elf_exe.entry_offset) | 1);
-        init_func();
+        void *init_entry = (u32 (*)(void))(((uintptr_t)init_memory + elf_exe.entry_offset) | 1);
+        stack_pointer -= sizeof(u32);
+        *(u32 *)stack_pointer = (u32)init_entry;
+
+        context_switch();
+        while(1)
+            tight_loop_contents();
 
         block_free(init_memory);
     }
