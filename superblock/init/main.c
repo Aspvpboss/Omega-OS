@@ -5,7 +5,6 @@ int main(){
         __asm__ volatile (
             "svc #0"
         );
-        break;
     }
 
     return 0;
