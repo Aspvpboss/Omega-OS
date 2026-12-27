@@ -37,12 +37,12 @@ int kernel() {
         u32 result = parse_elf_into_exe((const u8 *)entry.flash_addr, entry.size, &elf_exe);
 
         omega_printf("name: %s - binary size: %u - offset: %u\n", name_buf, elf_exe.size, elf_exe.entry_offset);
-
-        u8 *init_memory = block_malloc(elf_exe.size);
+    
+        u32 total_size = elf_exe.size + 1024;
+        u8 *init_memory = block_malloc(total_size);
         memcpy(init_memory, elf_exe.src, elf_exe.size);
 
         u32 (*init_func)(void) = (u32 (*)(void))(((uintptr_t)init_memory + elf_exe.entry_offset) | 1);
-        __asm__ volatile ("dsb\n\t isb" ::: "memory");
         init_func();
 
         block_free(init_memory);
