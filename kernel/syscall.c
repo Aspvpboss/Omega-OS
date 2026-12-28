@@ -1,6 +1,5 @@
 #include "syscall.h"
 #include "kernel_stdio.h"
-#include <pico/stdlib.h>
 
 u32 _syscall_handler(u32 kernel_routine, u32 arg0, u32 arg1) {
     
