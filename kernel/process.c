@@ -5,8 +5,6 @@
 #include <string.h>
 
 u32 current_pid = 0;
-volatile process_t *current_process;
-volatile process_t *next_process;
 
 volatile process_table_entry_t process_table[MAX_PROCESSES];
 
