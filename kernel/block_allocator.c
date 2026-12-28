@@ -1,6 +1,6 @@
 
 #include "kernel/block_allocator.h"
-#include "kernel/kernel_const.h"
+#include "shared/memmap_const.h"
 
 static block_header_t *free_list = NULL;
 static usize MAX_HEAP_AMOUNT = 0; 
@@ -19,8 +19,8 @@ void block_init_malloc(){
 
 void *block_malloc(size_t size){
 
-    // keeps block 32-bit aligned
-    size = (size + 3) & ~3;
+    // keeps block 64-bit aligned
+    size = (size + 7) & ~7;
     
     if(size > MAX_HEAP_AMOUNT){
         return NULL;
