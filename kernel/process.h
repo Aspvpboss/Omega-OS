@@ -5,7 +5,10 @@
 
 typedef struct {
     u32 *stack_pointer;
+    u32 *process_memory_start; 
     u32 pid;
+    u8 quantum_remaining;
+    u8 quantum_capacity;
 } process_t;
 
 typedef struct {
@@ -13,7 +16,10 @@ typedef struct {
     bool occupied;
 } process_table_entry_t;
 
-#define MAX_PROCESSES 32
+#define MAX_PROCESSES 16
+
+// in milliseconds
+#define DEFAULT_QUANTUM 5
 
 extern volatile process_table_entry_t process_table[MAX_PROCESSES];
 

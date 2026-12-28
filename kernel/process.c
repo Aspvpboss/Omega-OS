@@ -9,13 +9,23 @@ u32 current_pid = 0;
 volatile process_table_entry_t process_table[MAX_PROCESSES];
 
 int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
+    
+    process_table_entry_t *entry = NULL;
+    for(u32 i = 0; i < MAX_PROCESSES; i++) {
+        if(!process_table[i].occupied){
+            entry = &process_table[i];
+            process_table[i].occupied = true;
+            break;
+        } 
+    }
+    if(!entry) return 1;
 
     elf_executable_t elf_exe = {0};
     u32 result = parse_elf_into_exe((const u8 *)elf_start, elf_size, &elf_exe);
     if(result) return 1;
 
     u32 total_size = elf_exe.size + stack_size;
-    u8 *process_memory = (u8 *)block_malloc(total_size);
+    u32 *process_memory = (u32 *)block_malloc(total_size);
     memcpy(process_memory, elf_exe.src, elf_exe.size);
 
     u32 *sp = (u32 *)(((uintptr_t)process_memory + total_size) & ~((uintptr_t)3));
@@ -45,8 +55,11 @@ int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
     *(--sp) = 0; // R5
     *(--sp) = 0; // R4
 
-    // process->stack_pointer = sp;
-    // next_process = process;
+    entry->process.stack_pointer = sp;
+    entry->process.process_memory_start = process_memory;
+    entry->process.pid = current_pid++;
+    entry->process.quantum_capacity = DEFAULT_QUANTUM;
+    entry->process.quantum_remaining = DEFAULT_QUANTUM;
 
     context_switch();
 
@@ -56,6 +69,14 @@ int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
 
 int kill_process(u32 pid) {
 
+    for(u32 i = 0; i < MAX_PROCESSES; i++) {
+        process_table_entry_t *entry = &process_table[i];
+        if(!entry->occupied) continue;
+        if(entry->process.pid != pid) continue;
+        entry->occupied = false;
+        block_free(entry->process.process_memory_start);
+        break;
+    }
 
     return 0;
 }
