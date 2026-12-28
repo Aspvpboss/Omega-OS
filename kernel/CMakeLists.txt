@@ -12,6 +12,7 @@ add_executable(${PROJECT_NAME}
     arch/${TARGET_ARCH}/systick.S
     arch/${TARGET_ARCH}/syscall.S
     arch/${TARGET_ARCH}/stdio.S
+    arch/${TARGET_ARCH}/context_switch.S
 )
 
 pico_set_program_name(${PROJECT_NAME} ${PROJECT_NAME})
@@ -59,8 +60,6 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 
 # Generates standalone omega-kernel.elf, omega-kernel.bin, omega-kernel.uf2
 pico_add_extra_outputs(${PROJECT_NAME})
-
-set(KERNEL_API_ELF "${CMAKE_CURRENT_BINARY_DIR}/omega-kernel-api.elf")
 
 add_custom_command(
     OUTPUT "${KERNEL_API_ELF}"
