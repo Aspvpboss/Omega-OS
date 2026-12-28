@@ -5,8 +5,12 @@
 #include <string.h>
 
 u32 current_pid = 0;
+volatile process_t *current_process;
+volatile process_t *next_process;
 
-int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size, process_t *process) {
+volatile process_table_entry_t process_table[MAX_PROCESSES];
+
+int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
 
     elf_executable_t elf_exe = {0};
     u32 result = parse_elf_into_exe((const u8 *)elf_start, elf_size, &elf_exe);
@@ -47,6 +51,13 @@ int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size, process_t
     next_process = process;
 
     context_switch();
+
+    return 0;
+}
+
+
+int kill_process(u32 pid) {
+
 
     return 0;
 }

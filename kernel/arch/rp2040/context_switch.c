@@ -3,9 +3,6 @@
 #define ICSR_REG      (*(volatile uint32_t *)0xE000ED04)
 #define PENDSV_VALUE  (1u << 28) /* 0x10000000 */
 
-extern volatile process_t *current_process;
-extern volatile process_t *next_process;
-
 /* Trigger PendSV to switch context */
 void context_switch(void) {
     ICSR_REG = PENDSV_VALUE;
