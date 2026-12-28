@@ -14,7 +14,7 @@ void context_switch(void) {
 }
 
 /* Swap active process pointer (scheduler hook) */
-void pendsv_switch_tcb(void) {
+void pendsv_switch_process(void) {
     current_process = next_process;
 }
 
@@ -46,7 +46,7 @@ __attribute__((naked)) void isr_pendsv(void) {
         /* Switch process pointer */
         "load_next:                 \n"
         "push  {lr}                 \n"
-        "bl    pendsv_switch_tcb    \n"
+        "bl    pendsv_switch_process\n"
         "pop   {r0}                 \n"
         "mov   lr, r0               \n"
 
