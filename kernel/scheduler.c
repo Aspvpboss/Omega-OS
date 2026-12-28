@@ -1,29 +1,44 @@
 #include "scheduler.h"
 #include "kernel/process.h"
 #include "context_switch.h"
+#include "kernel_stdio.h"
 
 volatile process_t *current_process = NULL;
 volatile process_t *next_process = NULL;
-u32 process_index = 0;
 
-void schedule_process() {
+void init_scheduler() {
+    
+}
 
-    if(current_process->quantum_remaining) return; 
-    current_process->quantum_remaining = current_process->quantum_capacity;
 
-    process_table_entry_t *entry = NULL;
-    for(u32 i = 0; i <= MAX_PROCESSES; i++){
+static inline volatile process_t* get_next_process() {
+    volatile static u32 process_index = 0;
+
+    for (u32 i = 0; i < MAX_PROCESSES; i++) {
         process_index++;
-        if(process_index >= MAX_PROCESSES){
+        if (process_index >= MAX_PROCESSES) {
             process_index = 0;
         }
-        process_table_entry_t *entry = &process_table[process_index];
-        if(entry->occupied && entry->process.quantum_remaining) {
-            break;
-        } 
+        volatile process_table_entry_t *entry = &process_table[process_index];
+        if (entry->occupied && entry->process.quantum_remaining) {
+            return &entry->process;
+        }
     }
 
-    next_process = &entry->process;
+    return NULL;
+}
+
+
+void schedule_process() {
+    
+    if(current_process && current_process->quantum_remaining) return;
+    volatile process_t *chosen_process = get_next_process();
+    if(!chosen_process) return;
+
+    if(current_process == chosen_process) return;
+    if(current_process)
+        current_process->quantum_remaining = current_process->quantum_capacity;
+    next_process = chosen_process;
     
     context_switch();
 }

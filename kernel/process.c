@@ -1,3 +1,4 @@
+#include "kernel_stdio.h"
 #include "context_switch.h"
 #include "block_allocator.h"
 #include "process.h"
@@ -8,13 +9,28 @@ u32 current_pid = 0;
 
 volatile process_table_entry_t process_table[MAX_PROCESSES];
 
+void init_process_table() {
+    for(u32 i = 0; i < MAX_PROCESSES; i++) {
+        process_table[i].occupied = false;
+    }
+}
+
+void print_process_table() {
+    omega_printf("---Process Table---\n");
+    for(u32 i = 0; i < MAX_PROCESSES; i++) {
+        if(!process_table[i].occupied) continue;
+        omega_printf("pid: %u, quantum remaining: %u\n", process_table[i].process.pid, process_table[i].process.quantum_remaining);
+    }
+    omega_printf("------------------\n");
+}
+
+
 int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
     
-    process_table_entry_t *entry = NULL;
+    volatile process_table_entry_t *entry = NULL;
     for(u32 i = 0; i < MAX_PROCESSES; i++) {
         if(!process_table[i].occupied){
             entry = &process_table[i];
-            process_table[i].occupied = true;
             break;
         } 
     }
@@ -60,8 +76,7 @@ int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
     entry->process.pid = current_pid++;
     entry->process.quantum_capacity = DEFAULT_QUANTUM;
     entry->process.quantum_remaining = DEFAULT_QUANTUM;
-
-    context_switch();
+    entry->occupied = true;
 
     return 0;
 }
@@ -70,7 +85,7 @@ int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
 int kill_process(u32 pid) {
 
     for(u32 i = 0; i < MAX_PROCESSES; i++) {
-        process_table_entry_t *entry = &process_table[i];
+        volatile process_table_entry_t *entry = &process_table[i];
         if(!entry->occupied) continue;
         if(entry->process.pid != pid) continue;
         entry->occupied = false;

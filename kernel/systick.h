@@ -3,6 +3,5 @@
 
 #include "shared/stdtypes.h"
 void _init_systick();
-usize get_timer();
 
 #endif

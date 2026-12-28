@@ -25,5 +25,7 @@ extern volatile process_table_entry_t process_table[MAX_PROCESSES];
 
 int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size);
 int kill_process(u32 pid);
+void init_process_table();
+void print_process_table();
 
 #endif
