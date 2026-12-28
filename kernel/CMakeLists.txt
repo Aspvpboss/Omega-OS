@@ -32,7 +32,6 @@ target_link_libraries(${PROJECT_NAME}
         pico_multicore
         omega_stdlib        
 )
-endif()
 
 
 target_include_directories(${PROJECT_NAME} 
@@ -49,32 +48,6 @@ target_compile_options(${PROJECT_NAME} PRIVATE
 
 # Generates standalone omega-kernel.elf, omega-kernel.bin, omega-kernel.uf2
 pico_add_extra_outputs(${PROJECT_NAME})
-
-add_custom_command(
-    OUTPUT "${KERNEL_API_ELF}"
-    COMMAND "${CMAKE_OBJCOPY}"
-            -L main
-            -L end
-            -L __end__
-            -L __bss_start__
-            -L __bss_end__
-            -L __data_start__
-            -L __data_end__
-            -L __etext
-            -L __HeapLimit
-            -L __StackTop
-            -L __StackLimit
-            -L __StackBottom
-            -L __StackOneTop
-            -L __StackOneBottom
-            $<TARGET_FILE:${PROJECT_NAME}>
-            "${KERNEL_API_ELF}"
-    DEPENDS ${PROJECT_NAME}
-    COMMENT "Creating omega-kernel-api.elf for user process symbol linking"
-    VERBATIM
-)
-
-add_custom_target(kernel_api DEPENDS "${KERNEL_API_ELF}")
 
 
 # this combines kernel & superblock into one uf2 file, it is black magic
@@ -93,5 +66,7 @@ add_custom_command(
     COMMENT "Combining omega-kernel.uf2 and superblock.bin into omega-os.uf2"
     VERBATIM
 )
+endif()
+
 
 add_custom_target(omega_os ALL DEPENDS "${COMBINED_UF2}")

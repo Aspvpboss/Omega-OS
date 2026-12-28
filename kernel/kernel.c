@@ -39,9 +39,7 @@ int kernel() {
     _init_systick();
 
     while (1){
-        print_process_table();
-        omega_printf("%u %u\n", next_process->quantum_remaining, current_process->quantum_remaining);
-        sleep_ms(500);
+        tight_loop_contents();
     }
 
     return 0;
