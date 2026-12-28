@@ -19,7 +19,6 @@ int kernel() {
     init_process_table();
     init_scheduler();
     block_init_malloc();
-    _init_systick();
 
     // waits for me to enable
     omega_getchar();
@@ -31,7 +30,13 @@ int kernel() {
     memcpy(&entry, &sb->entries[0], sizeof(entry));
     
     create_process((u32*)entry.flash_addr, entry.size, 1024); 
+    memcpy(&entry, &sb->entries[1], sizeof(entry));
+    
+    create_process((u32*)entry.flash_addr, entry.size, 1024); 
     print_process_table(); 
+    sleep_ms(1000);
+    
+    _init_systick();
 
     while (1){
         print_process_table();
