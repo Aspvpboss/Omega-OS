@@ -3,9 +3,6 @@
 #define ICSR_REG      (*(volatile uint32_t *)0xE000ED04)
 #define PENDSV_VALUE  (1u << 28) /* 0x10000000 */
 
-extern volatile process_t *current_process;
-extern volatile process_t *next_process;
-
 /* Trigger PendSV to switch context */
 void context_switch(void) {
     ICSR_REG = PENDSV_VALUE;
@@ -14,7 +11,7 @@ void context_switch(void) {
 }
 
 /* Swap active process pointer (scheduler hook) */
-void pendsv_switch_tcb(void) {
+void pendsv_switch_process(void) {
     current_process = next_process;
 }
 
@@ -46,7 +43,7 @@ __attribute__((naked)) void isr_pendsv(void) {
         /* Switch process pointer */
         "load_next:                 \n"
         "push  {lr}                 \n"
-        "bl    pendsv_switch_tcb    \n"
+        "bl    pendsv_switch_process\n"
         "pop   {r0}                 \n"
         "mov   lr, r0               \n"
 

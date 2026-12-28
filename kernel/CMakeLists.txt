@@ -9,6 +9,7 @@ add_executable(${PROJECT_NAME}
     syscall.c
     kernel_stdio.c
     elf-loader.c
+    process.c
     arch/${TARGET_ARCH}/systick.S
     arch/${TARGET_ARCH}/syscall.S
     arch/${TARGET_ARCH}/stdio.S
@@ -27,20 +28,7 @@ pico_enable_stdio_uart(${PROJECT_NAME} 1)
 target_link_libraries(${PROJECT_NAME}
     PUBLIC
         pico_stdlib
-        hardware_exception
-        hardware_irq
-        hardware_timer
-        hardware_clocks
-        hardware_spi
-        hardware_i2c
-        hardware_dma
-        hardware_pio
-        hardware_pwm
-        hardware_adc
-        hardware_flash
-        pico_sync
         pico_multicore
-        hardware_sync
         omega_stdlib        
 )
 endif()
