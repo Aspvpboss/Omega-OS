@@ -19,7 +19,7 @@ typedef struct {
 #define MAX_PROCESSES 16
 
 // in milliseconds
-#define DEFAULT_QUANTUM 10
+#define DEFAULT_QUANTUM 100
 
 extern volatile process_table_entry_t process_table[MAX_PROCESSES];
 

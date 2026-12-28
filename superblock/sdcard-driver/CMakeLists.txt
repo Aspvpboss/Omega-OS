@@ -9,3 +9,7 @@ add_executable(${PROJECT_NAME}
 )
 
 configure_omega_user_process(${PROJECT_NAME})
+
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    omega_stdlib
+)
