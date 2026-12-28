@@ -4,7 +4,7 @@
 
 void systick_handler() {
     if(current_process)
-        current_process->quantum_remaining -= 0;
+        current_process->quantum_remaining--;
     schedule_process();
 }
 

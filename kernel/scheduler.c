@@ -30,7 +30,6 @@ static inline volatile process_t* get_next_process() {
 
 
 void schedule_process() {
-    
     if(current_process && current_process->quantum_remaining) return;
     volatile process_t *chosen_process = get_next_process();
     if(!chosen_process) return;
