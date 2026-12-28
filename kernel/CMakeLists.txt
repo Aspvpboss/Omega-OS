@@ -10,6 +10,7 @@ add_executable(${PROJECT_NAME}
     kernel_stdio.c
     elf-loader.c
     process.c
+    scheduler.c
     arch/${TARGET_ARCH}/systick.S
     arch/${TARGET_ARCH}/syscall.S
     arch/${TARGET_ARCH}/stdio.S

@@ -17,6 +17,7 @@ typedef struct {
 
 extern volatile process_t *current_process;
 extern volatile process_t *next_process;
+extern volatile process_table_entry_t process_table[MAX_PROCESSES];
 
 int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size);
 int kill_process(u32 pid);
