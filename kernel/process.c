@@ -47,8 +47,8 @@ int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
     *(--sp) = 0; // R5
     *(--sp) = 0; // R4
 
-    process->stack_pointer = sp;
-    next_process = process;
+    // process->stack_pointer = sp;
+    // next_process = process;
 
     context_switch();
 

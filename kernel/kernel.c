@@ -27,8 +27,7 @@ int kernel() {
     boot_entry_t entry;
     memcpy(&entry, &sb->entries[0], sizeof(entry));
     
-    process_t process = {0};
-    create_process((u32*)entry.flash_addr, entry.size, 1024, &process); 
+    create_process((u32*)entry.flash_addr, entry.size, 1024); 
 
     while (1)
         tight_loop_contents();
