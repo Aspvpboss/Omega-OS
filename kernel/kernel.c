@@ -16,10 +16,8 @@
 
 PUBLIC int kernel() {
 
-    disable_irq(); 
 
     _init_stdio();
-    _init_systick();
     init_process_table();
     init_scheduler();
     block_init_malloc();
@@ -38,8 +36,9 @@ PUBLIC int kernel() {
     
     create_process((u32*)entry.flash_addr, entry.size, 1024); 
     print_process_table(); 
-    sleep_ms(1000);
 
+    disable_irq(); 
+    _init_systick();
     enable_irq();
 
 
