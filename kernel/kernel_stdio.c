@@ -1,5 +1,5 @@
 #include "kernel_stdio.h"
-#include "stdarg.h"
+#include <stdarg.h>
 
 
 PRIVATE void print_uint(u32 val, u32 base, i32 uppercase) {

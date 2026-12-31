@@ -29,6 +29,7 @@ target_compile_definitions(omega_driver_sdk INTERFACE
 function(configure_omega_user_process TARGET_NAME)
     target_link_libraries(${TARGET_NAME} PRIVATE
         omega_user_sdk
+        gcc
     )
 
     target_compile_options(${TARGET_NAME} PRIVATE

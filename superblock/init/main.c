@@ -1,8 +1,9 @@
 #include "sys.h"
+#include "omeg_stdio.h"
 
 int main(){
     while(1){
-        syscall(1, 2, 3);
+        omeg_printf("Hello fron init\n");
         for (volatile int i = 0; i < 1000000; i++) { }   
     }
 
