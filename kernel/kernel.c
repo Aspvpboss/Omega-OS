@@ -13,7 +13,7 @@
 #include "shared/omega_stdlib/include/sys.h"
 
 
-int kernel() {
+PUBLIC int kernel() {
 
     _init_stdio();
     init_process_table();

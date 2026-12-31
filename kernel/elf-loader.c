@@ -43,7 +43,7 @@ typedef struct {
 
 
 
-u32 parse_elf_into_exe(const u8 *elf_file, u32 file_size, elf_executable_t *elf_exe) {
+PUBLIC u32 parse_elf_into_exe(const u8 *elf_file, u32 file_size, elf_executable_t *elf_exe) {
     
     if(file_size < sizeof(Elf32_Ehdr)) return 1;
     Elf32_Ehdr *executable_header = (Elf32_Ehdr*)elf_file;

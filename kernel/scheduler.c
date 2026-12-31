@@ -6,12 +6,12 @@
 volatile process_t *current_process = NULL;
 volatile process_t *next_process = NULL;
 
-void init_scheduler() {
+PUBLIC void init_scheduler() {
     
 }
 
 
-static inline volatile process_t* get_next_process() {
+PRIVATE inline volatile process_t* get_next_process() {
     volatile static u32 process_index = 0;
 
     for (u32 i = 0; i < MAX_PROCESSES; i++) {
@@ -29,7 +29,7 @@ static inline volatile process_t* get_next_process() {
 }
 
 
-void schedule_process() {
+PUBLIC void schedule_process() {
     if(current_process && current_process->quantum_remaining) return;
     volatile process_t *chosen_process = get_next_process();
     if(!chosen_process) return;

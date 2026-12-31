@@ -2,7 +2,7 @@
 #include "stdarg.h"
 
 
-static void print_uint(u32 val, u32 base, i32 uppercase) {
+PRIVATE void print_uint(u32 val, u32 base, i32 uppercase) {
     char buf[16];
     const char *digits = uppercase ? "0123456789ABCDEF" : "0123456789abcdef";
     int i = 0;
@@ -20,7 +20,7 @@ static void print_uint(u32 val, u32 base, i32 uppercase) {
     }
 }
 
-void omega_printf(const char *fmt, ...) {
+PUBLIC void omega_printf(const char *fmt, ...) {
     va_list args;
 
     // print_uint((u32)fmt, 16, 1);

@@ -9,13 +9,13 @@ u32 current_pid = 0;
 
 volatile process_table_entry_t process_table[MAX_PROCESSES];
 
-void init_process_table() {
+PUBLIC void init_process_table() {
     for(u32 i = 0; i < MAX_PROCESSES; i++) {
         process_table[i].occupied = false;
     }
 }
 
-void print_process_table() {
+PUBLIC void print_process_table() {
     omega_printf("---Process Table---\n");
     for(u32 i = 0; i < MAX_PROCESSES; i++) {
         if(!process_table[i].occupied) continue;
@@ -25,7 +25,7 @@ void print_process_table() {
 }
 
 
-int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
+PUBLIC int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
     
     volatile process_table_entry_t *entry = NULL;
     for(u32 i = 0; i < MAX_PROCESSES; i++) {
@@ -82,7 +82,7 @@ int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
 }
 
 
-int kill_process(u32 pid) {
+PUBLIC int kill_process(u32 pid) {
 
     for(u32 i = 0; i < MAX_PROCESSES; i++) {
         volatile process_table_entry_t *entry = &process_table[i];
