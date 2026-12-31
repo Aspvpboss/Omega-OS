@@ -78,6 +78,8 @@ PUBLIC int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
     entry->process.stack_pointer = sp;
     entry->process.process_memory_start = process_memory;
     entry->process.pid = current_pid++;
+    entry->process.sleep_remaining = 0;
+    entry->process.state = PROCESS_READY;
     entry->process.quantum_capacity = DEFAULT_QUANTUM;
     entry->process.quantum_remaining = DEFAULT_QUANTUM;
     entry->occupied = true;
