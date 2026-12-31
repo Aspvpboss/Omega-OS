@@ -3,7 +3,7 @@
 
 
 
-int main() {
+PUBLIC int main() {
 
     u32 result = kernel();
     if(result){

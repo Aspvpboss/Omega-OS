@@ -5,7 +5,7 @@
 static block_header_t *free_list = NULL;
 static usize MAX_HEAP_AMOUNT = 0; 
 
-void block_init_malloc(){
+PUBLIC void block_init_malloc(){
 
     MAX_HEAP_AMOUNT = __HeapLimit - __end__;
 
@@ -17,7 +17,7 @@ void block_init_malloc(){
 }
 
 
-void *block_malloc(size_t size){
+PUBLIC void *block_malloc(size_t size){
 
     // keeps block 64-bit aligned
     size = (size + 7) & ~7;
@@ -56,7 +56,7 @@ void *block_malloc(size_t size){
 
 
 
-void block_free(void *mem){
+PUBLIC void block_free(void *mem){
 
     if(!mem)
         return;
@@ -73,7 +73,7 @@ void block_free(void *mem){
 }
 
 
-usize block_allocated_memory() {
+PUBLIC usize block_allocated_memory() {
     block_header_t *current = free_list;
     usize total_usage = 0;
     while(current){
@@ -85,7 +85,7 @@ usize block_allocated_memory() {
     return total_usage;
 }
 
-usize block_available_memory() {
+PUBLIC usize block_available_memory() {
     block_header_t *current = free_list;
     usize total_free = 0;
     while(current){

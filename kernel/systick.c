@@ -2,7 +2,7 @@
 #include "scheduler.h"
 
 
-void systick_handler() {
+PUBLIC void systick_handler() {
     if(current_process)
         current_process->quantum_remaining--;
     schedule_process();

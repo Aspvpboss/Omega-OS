@@ -5,19 +5,19 @@
 #define PENDSV_VALUE  (1u << 28) /* 0x10000000 */
 
 /* Trigger PendSV to switch context */
-void context_switch(void) {
+PUBLIC void context_switch(void) {
     ICSR_REG = PENDSV_VALUE;
     __asm volatile ("dsb" ::: "memory");
     __asm volatile ("isb" ::: "memory");
 }
 
 /* Swap active process pointer (scheduler hook) */
-void pendsv_switch_process(void) {
+PRIVATE __attribute__((used)) void pendsv_switch_process(void) {
     current_process = next_process;
 }
 
 /* PendSV handler (naked to avoid compiler touching r4-r11 or MSP) */
-__attribute__((naked)) void isr_pendsv(void) {
+PUBLIC __attribute__((naked)) void isr_pendsv(void) {
     __asm volatile (
         ".syntax unified            \n"
         ".thumb                     \n"
