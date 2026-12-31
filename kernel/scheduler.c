@@ -20,6 +20,13 @@ PRIVATE inline volatile process_t* get_next_process() {
             process_index = 0;
         }
         volatile process_table_entry_t *entry = &process_table[process_index];
+        if(entry->process.state == PROCESS_SLEEPING) {
+            entry->process.sleep_remaining--;
+            if(entry->process.sleep_remaining == 0) {
+                entry->process.state = PROCESS_READY;
+            }
+        }
+        if(entry->process.state != PROCESS_READY) continue;
         if (entry->occupied && entry->process.quantum_remaining) {
             return &entry->process;
         }
@@ -35,8 +42,11 @@ PUBLIC void schedule_process() {
     if(!chosen_process) return;
 
     if(current_process == chosen_process) return;
-    if(current_process)
+    if(current_process){
         current_process->quantum_remaining = current_process->quantum_capacity;
+        current_process->state = PROCESS_READY;
+    }
+    chosen_process->state = PROCESS_RUNNING;
     next_process = chosen_process;
     
     context_switch();
