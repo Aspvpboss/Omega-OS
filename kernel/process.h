@@ -3,10 +3,19 @@
 
 #include "shared/stdtypes.h"
 
+typedef enum {
+    PROCESS_RUNNING,
+    PROCESS_READY,
+    PROCESS_SLEEPING,
+    PROCESS_BLOCKING_IRQ,
+} process_state_t;
+
 typedef struct {
     u32 *stack_pointer;
-    u32 *process_memory_start; 
+    u32 *process_memory_start;
+    process_state_t state;
     u32 pid;
+    u32 sleep_remaining;
     u8 quantum_remaining;
     u8 quantum_capacity;
 } process_t;
