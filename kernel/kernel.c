@@ -31,10 +31,12 @@ PUBLIC int kernel() {
     boot_entry_t entry;
     memcpy(&entry, &sb->entries[0], sizeof(entry));
     
-    create_process((u32*)entry.flash_addr, entry.size, 1024); 
+    if(create_process((u32*)entry.flash_addr, entry.size, 1024))
+        omega_printf("init failed to init\n");
     memcpy(&entry, &sb->entries[1], sizeof(entry));
     
-    create_process((u32*)entry.flash_addr, entry.size, 1024); 
+    if(create_process((u32*)entry.flash_addr, entry.size, 1024)) 
+        omega_printf("sdcard-driver failed to init\n");
     print_process_table(); 
 
     disable_irq(); 

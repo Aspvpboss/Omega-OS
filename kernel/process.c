@@ -37,12 +37,16 @@ PUBLIC int create_process(const u32 *elf_start, u32 elf_size, u32 stack_size) {
     if(!entry) return 1;
 
     elf_executable_t elf_exe = {0};
-    u32 result = parse_elf_into_exe((const u8 *)elf_start, elf_size, &elf_exe);
-    if(result) return 1;
+    if (parse_elf_into_exe((const u8 *)elf_start, elf_size, &elf_exe)) return 1;
 
-    u32 total_size = elf_exe.size + stack_size;
+    u32 total_size = elf_exe.memsz + stack_size;
     u32 *process_memory = (u32 *)block_malloc(total_size);
-    memcpy(process_memory, elf_exe.src, elf_exe.size);
+    if (!process_memory) return 1;
+
+    if (load_elf_into_memory(&elf_exe, process_memory)) {
+        block_free(process_memory);
+        return 1;
+    }
 
     u32 *sp = (u32 *)(((uintptr_t)process_memory + total_size) & ~((uintptr_t)3));
 
