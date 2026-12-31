@@ -4,7 +4,7 @@
 int main(){
     while(1){
         omeg_printf("Hello fron init\n");
-        for (volatile int i = 0; i < 1000000; i++) { }   
+        syscall(SYSCALL_SLEEP, 1000, 0);
     }
 
     return 0;

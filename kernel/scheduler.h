@@ -9,5 +9,6 @@ extern volatile process_t *next_process;
 
 void schedule_process();
 void init_scheduler();
+void tick_sleeping_processes(void);
 
 #endif
